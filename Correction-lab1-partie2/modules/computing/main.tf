@@ -1,11 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source = "hashicorp/aws"
-    }
-  }
-}
-
 resource "aws_security_group" "grp5" {
   name        = "CIM-B-sg"
   description = "Allow HTTP and SSH inbound traffic and all outbound traffic"
@@ -66,9 +58,9 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_instance" "grp6" {
-  count                       = 2
+  count                       = var.instance_count
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t3.micro"
+  instance_type               = var.instance_type
   subnet_id                   = var.subnet_id
   vpc_security_group_ids      = [aws_security_group.grp5.id]
   associate_public_ip_address = true
