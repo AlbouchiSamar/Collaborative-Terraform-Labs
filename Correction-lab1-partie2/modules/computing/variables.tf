@@ -1,9 +1,19 @@
 variable "vpc_id" {
-  description = "ID of the VPC created by the networking module"
+  description = "VPC ID received from the networking module"
   type        = string
 }
 
 variable "subnet_id" {
-  description = "ID of the subnet created by the networking module"
+  description = "Subnet ID received from the networking module"
   type        = string
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+}
+
+variable "instance_count" {
+  description = "Number of EC2 instances to create"
+  type        = number
 }
