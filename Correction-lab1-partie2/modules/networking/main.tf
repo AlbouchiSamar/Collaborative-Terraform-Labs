@@ -1,13 +1,5 @@
-terraform {
-  required_providers {
-    aws = {
-      source = "hashicorp/aws"
-    }
-  }
-}
-
 resource "aws_vpc" "g1resource" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = var.vpc_cidr
 
   tags = {
     Name = "CIM-B-VPC"
@@ -16,7 +8,7 @@ resource "aws_vpc" "g1resource" {
 
 resource "aws_subnet" "grp2" {
   vpc_id     = aws_vpc.g1resource.id
-  cidr_block = "10.0.1.0/24"
+  cidr_block = var.subnet_cidr
 
   tags = {
     Name = "CIM-B-subnet"
